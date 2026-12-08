@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.transaction.Transactional;
 import lombok.*;
+import com.example.ayush.project.MirrorAndMuse.modules.barber.enums.Speciality;
 
 import java.util.Set;
 
@@ -25,7 +26,7 @@ public class Barber extends BaseEntity {
             joinColumns = @JoinColumn(name = "barber_id")
     )
     @Enumerated(EnumType.STRING)
-    private Set<String> specialist;
+    private Set<Speciality> specialist;
 
     private Integer experienceYear;
 
@@ -36,4 +37,12 @@ public class Barber extends BaseEntity {
     @JoinColumn(name = "user_id")
     @JsonIgnore
     private User user;
+
+    @Override
+    public String toString() {
+        return "Barber{" +
+                "specialist=" + specialist +
+                ", experienceYear=" + experienceYear +
+                '}';
+    }
 }

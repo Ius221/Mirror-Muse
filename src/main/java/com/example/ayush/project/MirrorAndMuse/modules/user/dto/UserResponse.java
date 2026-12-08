@@ -1,15 +1,22 @@
 package com.example.ayush.project.MirrorAndMuse.modules.user.dto;
 
 import com.example.ayush.project.MirrorAndMuse.modules.user.enums.Gender;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import lombok.*;
 
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
+@Builder
+@JsonPropertyOrder({
+        "id",
+        "name",
+        "age",
+        "email",
+        "gender",
+        "phoneNumber",
+})
 public class UserResponse {
     private String id;
     private String name;
