@@ -1,6 +1,9 @@
 package com.example.ayush.project.MirrorAndMuse.modules.user;
 
+import com.example.ayush.project.MirrorAndMuse.common.annotation.ApiMessage;
+import com.example.ayush.project.MirrorAndMuse.common.responses.EmptyPayload;
 import com.example.ayush.project.MirrorAndMuse.modules.user.dto.UserRequest;
+import com.example.ayush.project.MirrorAndMuse.modules.user.dto.UserResponse;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -19,10 +22,9 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<String> createUser(@Valid @RequestBody UserRequest userRequest){
-
+    @ApiMessage("User created successfully")
+    public ResponseEntity<EmptyPayload> createUser(@Valid @RequestBody UserRequest userRequest) {
         userService.createUser(userRequest);
-
-        return new ResponseEntity<>("profile created successfully",HttpStatus.OK);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 }
