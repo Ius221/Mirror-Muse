@@ -1,14 +1,15 @@
 CREATE TABLE users
 (
     id           VARCHAR(36) PRIMARY KEY,
-    created_at   TIMESTAMP NOT NULL,
-    updated_at   TIMESTAMP NOT NULL,
-    name         VARCHAR(255),
-    age          INTEGER,
-    email        VARCHAR(255),
-    gender       VARCHAR(255), -- Gender enum (EnumType.STRING)
-    phone_number BIGINT,
-    roles        VARCHAR(255)  -- Roles enum (EnumType.STRING)
+    name         VARCHAR(255)         NOT NULL,
+    age          INTEGER              NOT NULL,
+    email        VARCHAR(255)         NOT NULL,
+    is_active    BOOLEAN default true NOT NULL,
+    gender       VARCHAR(255)         NOT NULL, -- Gender enum (EnumType.STRING)
+    phone_number BIGINT               NOT NULL,
+    roles        VARCHAR(255)         NOT NULL, -- Roles enum (EnumType.STRING)
+    created_at   TIMESTAMP            NOT NULL,
+    updated_at   TIMESTAMP            NOT NULL
 );
 
 CREATE TABLE barbers

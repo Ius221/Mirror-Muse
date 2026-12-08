@@ -1,0 +1,8 @@
+package com.example.ayush.project.MirrorAndMuse.modules.user;
+
+import com.example.ayush.project.MirrorAndMuse.modules.user.dto.UserRequest;
+import jakarta.validation.Valid;
+
+public interface UserService {
+    void createUser(@Valid UserRequest userRequest);
+}
