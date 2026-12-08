@@ -6,9 +6,7 @@ import com.example.ayush.project.MirrorAndMuse.common.validation.OnCreate;
 import com.example.ayush.project.MirrorAndMuse.common.validation.OnUpdate;
 import com.example.ayush.project.MirrorAndMuse.modules.user.dto.UserRequest;
 import com.example.ayush.project.MirrorAndMuse.modules.user.dto.UserResponse;
-import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -44,4 +42,14 @@ public class UserController {
         UserResponse userResponse = userService.updateUser(userId, userRequest);
         return new ResponseEntity<>(userResponse, HttpStatus.OK);
     }
+
+    @DeleteMapping("{userId}")
+    @ApiMessage("User deleted successfully")
+    public ResponseEntity<EmptyPayload> deleteUser(@PathVariable String userId) {
+        userService.deleteUser(userId);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    // Barber Things
+
 }

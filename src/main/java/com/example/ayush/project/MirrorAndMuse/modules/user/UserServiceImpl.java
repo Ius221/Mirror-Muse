@@ -2,12 +2,13 @@ package com.example.ayush.project.MirrorAndMuse.modules.user;
 
 import com.example.ayush.project.MirrorAndMuse.common.exceptions.ApiException;
 import com.example.ayush.project.MirrorAndMuse.common.exceptions.ResourceNotFoundException;
+import com.example.ayush.project.MirrorAndMuse.modules.barber.Barber;
+import com.example.ayush.project.MirrorAndMuse.modules.barber.dto.BarberRequest;
 import com.example.ayush.project.MirrorAndMuse.modules.user.dto.UserRequest;
 import com.example.ayush.project.MirrorAndMuse.modules.user.dto.UserResponse;
 import com.example.ayush.project.MirrorAndMuse.modules.user.enums.Roles;
 import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
-import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -20,10 +21,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public void createUser(UserRequest userRequest) {
 
-        userRepository.findByEmail(userRequest.getEmail())
-                .orElseThrow(
-                        () -> new ApiException("User already present with the same email")
-                );
+        User presentUser = userRepository.findByEmail(userRequest.getEmail())
+                .orElse(null);
+        if (presentUser != null)
+            throw new ApiException("User already present with the given email");
 
         User user = modelMapper.map(userRequest, User.class);
         user.setRoles(Roles.USER);
@@ -60,5 +61,13 @@ public class UserServiceImpl implements UserService {
         User updatedUser = userRepository.save(user);
 
         return modelMapper.map(updatedUser, UserResponse.class);
+    }
+
+    @Override
+    public void deleteUser(String userId) {
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new ResourceNotFoundException("User", "user id")
+        );
+        userRepository.delete(user);
     }
 }

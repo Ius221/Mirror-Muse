@@ -1,6 +1,6 @@
 package com.example.ayush.project.MirrorAndMuse.modules.user;
 
-import com.example.ayush.project.MirrorAndMuse.common.entity.BaseEntity;
+import com.example.ayush.project.MirrorAndMuse.common.entity.SoftDeletableEntity;
 import com.example.ayush.project.MirrorAndMuse.modules.barber.Barber;
 import com.example.ayush.project.MirrorAndMuse.modules.user.enums.Gender;
 import com.example.ayush.project.MirrorAndMuse.modules.user.enums.Roles;
@@ -8,6 +8,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.transaction.Transactional;
 import lombok.*;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 
 @Entity
 @Table(name = "users", uniqueConstraints = {
@@ -19,7 +21,9 @@ import lombok.*;
 @AllArgsConstructor
 @Transactional
 @Builder
-public class User extends BaseEntity {
+@SQLDelete(sql = "update users set deleted_at = CURRENT_TIMESTAMP where id = ?")
+@SQLRestriction("deleted_at is null")
+public class User extends SoftDeletableEntity {
     @Column(nullable = false)
     private String name;
 
