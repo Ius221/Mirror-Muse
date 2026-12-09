@@ -51,8 +51,9 @@ public class UserServiceImpl implements UserService {
         if (userRequest.getName() != null) user.setName(userRequest.getName());
         if (userRequest.getAge() != null) user.setAge(userRequest.getAge());
         if (userRequest.getEmail() != null) {
-            userRepository.findByEmail(userRequest.getEmail()).orElseThrow(
-                    () -> new ApiException("User already present with the same email"));
+            User alreadyPresent = userRepository.findByEmail(userRequest.getEmail()).orElse(null);
+            if (alreadyPresent != null)
+                throw new ApiException("User already present with this email");
             user.setEmail(userRequest.getEmail());
         }
         if (userRequest.getGender() != null) user.setGender(userRequest.getGender());
