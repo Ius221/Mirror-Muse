@@ -3,6 +3,7 @@ package com.example.ayush.project.MirrorAndMuse.modules.barber;
 import com.example.ayush.project.MirrorAndMuse.common.annotation.ApiMessage;
 import com.example.ayush.project.MirrorAndMuse.common.responses.EmptyPayload;
 import com.example.ayush.project.MirrorAndMuse.common.validation.OnCreate;
+import com.example.ayush.project.MirrorAndMuse.common.validation.OnUpdate;
 import com.example.ayush.project.MirrorAndMuse.modules.barber.dto.BarberRequest;
 import com.example.ayush.project.MirrorAndMuse.modules.barber.dto.BarberResponse;
 import com.example.ayush.project.MirrorAndMuse.modules.user.dto.UserBarberResponse;
@@ -32,6 +33,23 @@ public class BarberController {
             @Validated(OnCreate.class) @RequestBody BarberRequest barberRequest
     ) {
         barberService.createBarberUser(barberRequest);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @PutMapping("{userId}")
+    @ApiMessage("Barber updated successfully")
+    public ResponseEntity<UserBarberResponse> updateSingleBarberUser(
+            @PathVariable String userId,
+            @Validated(OnUpdate.class) @RequestBody BarberRequest barberRequest
+    ) {
+        UserBarberResponse user = barberService.updateSingleBarberUser(userId, barberRequest);
+        return new ResponseEntity<>(user, HttpStatus.OK);
+    }
+
+    @DeleteMapping("{userId}")
+    @ApiMessage("Barber deleted successfully")
+    public ResponseEntity<EmptyPayload> deleteBarber(@PathVariable String userId) {
+        barberService.deleteBarberUser(userId);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 }

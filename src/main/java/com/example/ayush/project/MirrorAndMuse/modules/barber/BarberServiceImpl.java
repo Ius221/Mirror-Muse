@@ -61,4 +61,59 @@ public class BarberServiceImpl implements BarberService {
 
         return response;
     }
+
+    @Override
+    public UserBarberResponse updateSingleBarberUser(String userId, BarberRequest barberRequest) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "userId"));
+        if (user.getRoles() != Roles.BARBER || user.getBarber() == null)
+            throw new ApiException("The requested user is not a barber");
+        Barber barber = user.getBarber();
+        if (barberRequest.getName() != null)
+            user.setName(barberRequest.getName());
+        if (barberRequest.getAge() != null)
+            user.setAge(barberRequest.getAge());
+        if (barberRequest.getEmail() != null) {
+            userRepository.findByEmail(barberRequest.getEmail()).ifPresent(existingUser -> {
+                if (!existingUser.getId().equals(user.getId())) {
+                    throw new ApiException("User already present with the same email");
+                }
+            });
+            user.setEmail(barberRequest.getEmail());
+        }
+        if (barberRequest.getGender() != null)
+            user.setGender(barberRequest.getGender());
+        if (barberRequest.getPhoneNumber() != null)
+            user.setPhoneNumber(barberRequest.getPhoneNumber());
+        if (barberRequest.getSpecialist() != null)
+            barber.setSpecialist(barberRequest.getSpecialist());
+        if (barberRequest.getExperienceYear() != null)
+            barber.setExperienceYear(barberRequest.getExperienceYear());
+
+        User updatedUser = userRepository.save(user);
+
+        BarberResponse barberResponse = BarberResponse.builder()
+                .specialist(updatedUser.getBarber().getSpecialist())
+                .experienceYear(updatedUser.getBarber().getExperienceYear())
+                .build();
+
+        UserBarberResponse response = new UserBarberResponse();
+        response.setId(updatedUser.getId());
+        response.setName(updatedUser.getName());
+        response.setAge(updatedUser.getAge());
+        response.setEmail(updatedUser.getEmail());
+        response.setGender(updatedUser.getGender());
+        response.setPhoneNumber(updatedUser.getPhoneNumber());
+        response.setBarberResponse(barberResponse);
+
+        return response;
+    }
+
+    @Override
+    public void deleteBarberUser(String userId) {
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new ResourceNotFoundException("User", "user id")
+        );
+        userRepository.delete(user);
+    }
 }

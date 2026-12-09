@@ -7,4 +7,8 @@ public interface BarberService {
     void createBarberUser(BarberRequest barberRequest);
 
     UserBarberResponse getBarberUser(String userId);
+
+    UserBarberResponse updateSingleBarberUser(String userId, BarberRequest barberRequest);
+
+    void deleteBarberUser(String userId);
 }
