@@ -18,6 +18,7 @@ import lombok.*;
         "isActive",
 })
 public class ServiceResponse {
+    private String id;
     private String name;
     private Double price;
     private Integer duration;
